@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build crx (Release)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\build.bat",
+      "args": ["Release"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$msCompile"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "build crx (Debug)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\build.bat",
+      "args": ["Debug"],
+      "group": "build",
+      "problemMatcher": ["$msCompile"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    }
+  ]
+}
