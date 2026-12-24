@@ -49,11 +49,27 @@ D:\BuildTools\MSBuild\Current\Bin\MSBuild.exe CxChainLayer.vcxproj ^
 - 产物：`bin\x64\Release\CxChainLayer_v22.crx`（101,888 B）。
 - 依赖运行库：Crx/CrxDb/CrxEdApi/CrxGe/CrxUi + mfc140u（CAXA 自带）。
 
-## 4. 加载
+## 4. 加载（已配置开机自动加载）
 
-1. 图板「模块管理器」→ 指定文件 → 选 `CxChainLayer_v22.crx`。
-2. **换版本前先卸载旧版并重启图板**（同会话重复加载同名模块会报 0x80070057，再勾选一次可过）。
-3. 加载成功输出：`[CXCHAIN] 已加载：cxchain = 链选改图层 ...`，工具条/Ribbon 出现「链选」组。
+部署方式（2026-12-22 实测有效）：`D:\Program Files\CAXA\Modules\CxAutorun.cx`
+指向 Modules 目录下的 `CxChainLayer_v22.crx`，文件代码编辑增加一行指向路径，并把文件'CxChainLayer_v22.crx' 放到 Modules 目录下。
+
+```bat
+<?xml version="1.0" encoding="utf-8"?>
+<Modules>
+<!-- SAMPLE
+  <File Template ="ID_DFT_TMPL">YOURPATH\Sample.crx</File>
+ -->
+  <File Template="ID_DFT_TMPL">D:\Program Files\CAXA\Modules\CxChainLayer_v22.crx</File>
+</Modules>
+
+```
+
+启动日志应出现：`dll: attach` → `On_kInitAppMsg` → 工具条/Ribbon 就绪。
+
+- **换版本**：替换 Modules 里的 crx 文件，并同步修改 `CxAutorun.cx` 中的路径行。
+- **手动加载/卸载**：模块管理器；注意同会话重复加载同名模块会报 0x80070057。
+
 
 ## 5. 排障
 
